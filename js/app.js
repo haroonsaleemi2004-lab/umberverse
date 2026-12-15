@@ -76,10 +76,8 @@
 
   function correct(v) {
     var t = String(v).toLowerCase().replace(/[^a-z0-9]/g, '');
-    if (/nov/.test(t) && /(19|nineteen)/.test(t)) return true;
-    if (/^11(19)(\d{2}|\d{4})?$/.test(t)) return true;   /* 11/19, 11-19-25 */
-    if (/^19(11)(\d{2}|\d{4})?$/.test(t)) return true;   /* 19/11 */
-    return false;
+    /* "Haroon Khan" — case, spacing and a trailing "trail" are all forgiven */
+    return /^(the)?haroonkhan(trail)?$/.test(t);
   }
 
   $('gateForm').addEventListener('submit', function (e) {
@@ -94,7 +92,7 @@
       tries++;
       msg.className = 'gate-msg';
       msg.textContent = tries >= 2
-        ? 'nope — hint: the month we started, and the day'
+        ? 'nope — hint: the trail right by your house, full name'
         : 'ACCESS DENIED. try again <3';
       $('gateStage').classList.remove('shake');
       void $('gateStage').offsetWidth;
